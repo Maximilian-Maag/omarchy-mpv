@@ -12,6 +12,11 @@ Integrate the installed **mpv** media player with [Omarchy](https://omarchy.org)
 
 Plugin id: `Maximilian-Maag.mpv`.
 
+## Requirements
+
+- `mpv` — the plugin drives and themes the installed player; it does not ship one.
+- Hyprland for the media-key bindings.
+
 ## Install
 
 ```bash
@@ -95,6 +100,17 @@ make mutation   # just the mutation pass
 Tests never require mpv to be installed: the unit and integration suites drive a
 **fake** IPC socket server. The e2e suite uses a real headless mpv when one is
 present and skips cleanly otherwise.
+
+## Uninstall
+
+```bash
+bash install.sh --uninstall
+```
+
+Removes the CLI symlink, the `theme-set` hook, the keybinding module with its
+`require` block, and the guarded `include=` / `input-ipc-server=` lines the installer
+added to `mpv.conf`. Values you wrote yourself stay, and the generated
+`omarchy-theme.conf` is left for the hook to regenerate.
 
 ## License
 
